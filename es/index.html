@@ -206,10 +206,18 @@
         },
         {
           "@type": "Question",
+          "name": "¿Cuánto cuesta la landing de entrada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La landing de entrada cuesta $3,000 MXN e incluye hosting en GitHub Pages. El dominio se paga aparte según el nombre que elijas. Detalles en gurusoftware.studio/es/landing/"
+          }
+        },
+        {
+          "@type": "Question",
           "name": "¿Cómo pido una cotización?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Empieza con el diagnóstico gratis en gurusoftware.studio/es/diagnostico y agenda una llamada corta. La cotización es personal: GURU define alcance y precio contigo, sin lista automática de precios."
+            "text": "Para la landing de entrada escribe por WhatsApp desde gurusoftware.studio/es/landing/. Para software a la medida, empieza con el diagnóstico gratis en gurusoftware.studio/es/diagnostico y agenda una llamada corta."
           }
         },
         {
@@ -241,6 +249,18 @@
         "url": "https://gurusoftware.studio/es/diagnostico/",
         "description": "Cotización personal después de un diagnóstico y una llamada de alcance."
       }
+    },
+  {
+      "@type": "Offer",
+      "@id": "https://gurusoftware.studio/es/landing/#offer",
+      "name": "Landing de entrada",
+      "price": "3000",
+      "priceCurrency": "MXN",
+      "url": "https://gurusoftware.studio/es/landing/",
+      "description": "Página de conversión con hosting incluido en GitHub Pages; dominio aparte según disponibilidad.",
+      "seller": {
+        "@id": "https://gurusoftware.studio/#organization"
+      }
     }
   ]
 }
@@ -260,6 +280,7 @@
     <div class="nav-tray">
       <nav class="nav-links" id="navLinks">
       <a href="/es/" class="is-active">Terminal</a>
+      <a href="/es/landing/">Landing</a>
       <a href="/es/portafolio/">Trabajo</a>
       <a href="/es/diagnostico/">Diagnóstico</a>
       <a href="/es/resume/">Currículum</a>
@@ -283,7 +304,7 @@
   <main id="main">
     <div class="agente-shell agente-shell--home">
       <div class="agente-top">
-        <span>Personal Software for Business · Puebla · Remoto</span>
+        <span>Personal Software for Business · Puebla · Remoto · <a href="/es/landing/">Landing $3,000 MXN</a></span>
         <div class="agente-status">
           <span class="agente-status-dot is-offline" id="agenteStatusDot" aria-hidden="true"></span>
           <span id="agenteStatusLabel">guía local</span>
@@ -308,7 +329,7 @@
           </form>
         </div>
       </div>
-      <p class="agente-hint">Escribe <strong>ayuda</strong> · <a href="/es/diagnostico/">Diagnóstico</a> · <a href="mailto:hello@gurusoftware.studio">Correo</a> · <a href="https://wa.me/522225772475" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p class="agente-hint">Escribe <strong>ayuda</strong> · <a href="/es/landing/">Landing $3,000</a> · <a href="/es/diagnostico/">Diagnóstico</a> · <a href="mailto:hello@gurusoftware.studio">Correo</a> · <a href="https://wa.me/522225772475" target="_blank" rel="noopener">WhatsApp</a></p>
     </div>
 
     <section class="seo-landmark" aria-label="Acerca de GURU Software Studio">
@@ -316,6 +337,8 @@
       <p>Software a la medida de cómo opera tu empresa. Puebla, México. Remoto en todo el mundo.</p>
       <h2>¿Qué es Personal Software for Business?</h2>
       <p>Software a la medida de una operación — cotizaciones, ops, clientes, inventario, citas — normalmente en 4–8 semanas; tú eres dueño del código y los datos.</p>
+      <h2>Landing de entrada</h2>
+      <p>$3,000 MXN — hosting incluido (GitHub Pages); dominio aparte. /es/landing/</p>
       <h2>Contacto</h2>
       <p>hello@gurusoftware.studio · WhatsApp +52 222 577 2475 · Diagnóstico en /es/diagnostico/</p>
     </section>
@@ -334,6 +357,6 @@
   </footer>
 
   <script src="/site.js?v=terminal5"></script>
-  <script src="/agente/agente.js?v=10"></script>
+  <script src="/agente/agente.js?v=11"></script>
 </body>
 </html>

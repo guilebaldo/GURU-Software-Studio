@@ -50,6 +50,7 @@
         "show portfolio",
         "contact / whatsapp / email",
         "diagnostic",
+        "entry landing ($3,000 MXN)",
         "logo (ASCII art)",
         "lead you@email.com",
       ],
@@ -82,6 +83,7 @@
         "portafolio",
         "contacto / whatsapp / correo",
         "diagnóstico",
+        "landing de entrada ($3,000 MXN)",
         "logo (arte ASCII)",
         "lead tu@correo.com",
       ],
@@ -459,13 +461,31 @@
       };
     }
 
-    if (/precio|price|cost|cotiz|quote|cuanto|cuesta/.test(q)) {
+    if (/landing|starter|pagina de entrada|página de entrada|entry landing|sitio sencillo|one.page/.test(q)) {
+      const path = lang === "es" ? "/es/landing/" : "/landing/";
       return {
         text:
           lang === "es"
-            ? "No hay lista de precios pública: el alcance es personal. Empieza con el diagnóstico o una llamada corta y te doy cotización clara."
-            : "There's no public price list — scope is personal. Start with the diagnostic or a short call for a clear quote.",
-        actions: contactActions(),
+            ? "Landing de entrada: $3,000 MXN. Una página para convertir visitas en WhatsApp; hosting incluido en GitHub Pages. El dominio se paga aparte según el nombre que quieras. Regalo: cupón Pixel a Peso (bloque 10×10 un año). Puerta de entrada a proyectos más grandes."
+            : "Entry landing: $3,000 MXN. One conversion page with GitHub Pages hosting included. Domain purchased separately. Bonus: Pixel a Peso coupon (10×10 block, one year). Gateway to bigger builds.",
+        actions: [
+          { label: lang === "es" ? "Ver oferta" : "View offer", href: path },
+          ...contactActions(),
+        ],
+      };
+    }
+
+    if (/precio|price|cost|cotiz|quote|cuanto|cuesta|3000|3,?000/.test(q)) {
+      const path = lang === "es" ? "/es/landing/" : "/landing/";
+      return {
+        text:
+          lang === "es"
+            ? "Oferta fija: landing de entrada a $3,000 MXN (hosting incluido; dominio aparte). Para software a la medida, agentes de IA o MVPs, el alcance es personal: diagnóstico + llamada corta."
+            : "Fixed offer: entry landing $3,000 MXN (hosting included; domain separate). For custom software, AI agents, or MVPs, scope is personal — diagnostic + short call.",
+        actions: [
+          { label: lang === "es" ? "Landing $3,000" : "Landing $3,000", href: path },
+          { label: lang === "es" ? "Diagnóstico" : "Diagnostic", href: lang === "es" ? "/es/diagnostico/" : "/diagnostico/" },
+        ],
       };
     }
 
