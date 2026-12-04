@@ -130,7 +130,7 @@
       wake: (name) => (name ? `Wake up, ${name}.` : "Wake up."),
       ready: "session ready — GURU Software Studio",
       prompt: "terminal command",
-      help: "help   commands\nwork   selected work\ndiag   2-minute diagnostic\nresume founder\ncontact WhatsApp\nlang   EN / ES\ntheme  light / dark / system\nclear  clear this log",
+      help: "help   commands\nwork   selected work\nlanding entry offer ($3,000 MXN)\ndiag   2-minute diagnostic\nresume founder\ncontact WhatsApp\nlang   EN / ES\ntheme  light / dark / system\nclear  clear this log",
       missing: (cmd) => `command not found: ${cmd}`,
       themeSet: (pref) => `theme → ${pref}`,
     },
@@ -140,7 +140,7 @@
       wake: (name) => (name ? `Despierta, ${name}.` : "Despierta."),
       ready: "sesión lista — GURU Software Studio",
       prompt: "comando de la terminal",
-      help: "help    comandos\nwork    trabajo\ndiag    diagnóstico de 2 minutos\nresume  fundador\ncontact WhatsApp\nlang    EN / ES\ntheme   claro / oscuro / sistema\nclear   limpia este registro",
+      help: "help    comandos\nwork    trabajo\nlanding oferta de entrada ($3,000 MXN)\ndiag    diagnóstico de 2 minutos\nresume  fundador\ncontact WhatsApp\nlang    EN / ES\ntheme   claro / oscuro / sistema\nclear   limpia este registro",
       missing: (cmd) => `no existe el comando: ${cmd}`,
       themeSet: (pref) => `tema → ${pref}`,
     },
@@ -208,6 +208,7 @@
     if (kind === "home") return es ? "/es/" : "/";
     if (kind === "work") return es ? "/es/portafolio/" : "/portafolio/";
     if (kind === "diag") return es ? "/es/diagnostico/" : "/diagnostico/";
+    if (kind === "landing") return es ? "/es/landing/" : "/landing/";
     return es ? "/es/resume/" : "/resume/";
   }
 
@@ -435,7 +436,7 @@
       termInput.value = "";
       if (!raw) return;
       const [cmd] = raw.split(/\s+/);
-      const routes = { work: "work", portafolio: "work", portfolio: "work", diag: "diag", diagnostic: "diag", diagnostico: "diag", resume: "resume", currículum: "resume", curriculum: "resume", home: "home", inicio: "home" };
+      const routes = { work: "work", portafolio: "work", portfolio: "work", landing: "landing", oferta: "landing", diag: "diag", diagnostic: "diag", diagnostico: "diag", resume: "resume", currículum: "resume", curriculum: "resume", home: "home", inicio: "home" };
       if (cmd === "help" || cmd === "ayuda") {
         log.textContent = text().help;
         return;
