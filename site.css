@@ -1085,6 +1085,12 @@ html[data-theme="dark"] .service-tags span {
     linear-gradient(145deg, #1a2e14 0%, #3d5a2a 50%, #8fbc4a 130%);
 }
 
+#cosmetortas .project-media {
+  background:
+    linear-gradient(180deg, rgba(8, 6, 4, 0.12) 0%, rgba(8, 6, 4, 0.62) 100%),
+    url("/assets/portfolio-cosmetortas.jpg") center / cover no-repeat;
+}
+
 .project-media .label {
   font-family: var(--font-display);
   font-weight: 800;
