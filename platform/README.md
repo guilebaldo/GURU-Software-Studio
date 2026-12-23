@@ -1,6 +1,21 @@
-# GURU platform (API foundation)
+# GURU platform — unified site + API
 
-Next.js app for **leads**, future **auth**, **billing**, and **dashboard**. The public terminal on GitHub Pages stays as-is; point it at this API when deployed.
+Next.js app (`platform/`) serves the full public **gurusoftware.studio** marketing site and the platform APIs from one Vercel project (`guru-platform`).
+
+Until DNS points at Vercel, the repo root still mirrors the GitHub Pages deployment unchanged.
+
+## What's in here
+
+| Layer | Location |
+|--------|-----------|
+| Marketing HTML (EN/ES) | `public/` — home, landing, portafolio, diagnostico, resume, agente redirects |
+| Styles & scripts | `public/site.css`, `public/site.js`, `public/diagnostico.js`, `public/agente/` |
+| SEO & verification | `public/robots.txt`, `sitemap.xml`, `llms.txt`, `manifest.webmanifest`, Google/IndexNow files |
+| Page routing | `src/app/site/[[...slug]]/route.ts` + `beforeFiles` rewrites in `next.config.ts` |
+| APIs | `src/app/api/health`, `leads`, `chat` |
+| Internal UI | `src/app/leads` — Bearer-protected lead table |
+
+Terminal pages call **`/api/leads`** and **`/api/chat`** on the same host (no cross-origin Vercel URL).
 
 ## Setup
 
@@ -11,13 +26,16 @@ Next.js app for **leads**, future **auth**, **billing**, and **dashboard**. The 
 ## Deploy (Vercel)
 
 - **Root directory:** `platform`
+- **Production domain:** add `gurusoftware.studio` (and `www` if used) after cutting over from GitHub Pages
 - **Env:** `DATABASE_URL`, optional `CORS_ORIGINS`, `LEADS_READ_TOKEN`
+
+See `DEPLOY.md` for project URLs and cutover notes.
 
 ## API
 
 ### `GET /api/health`
 
-Service + DB config probe (CORS enabled for studio origins).
+Service + DB config probe.
 
 ### `POST /api/leads`
 
@@ -40,14 +58,18 @@ At least one of `email`, `phone`, or `summary` is required.
 
 ### `GET /api/leads`
 
-Requires `LEADS_READ_TOKEN` and header `Authorization: Bearer <token>`. Returns last 50 leads (temporary until Clerk dashboard exists).
+Requires `LEADS_READ_TOKEN` and header `Authorization: Bearer <token>`. Returns last 50 leads.
 
-## Wire the terminal
+### `POST /api/chat`
 
-On `index.html` / `es/index.html`, set:
+Session message log linked to terminal usage.
+
+## Terminal wiring
+
+On home pages (`public/index.html`, `public/es/index.html`):
 
 ```html
-data-leads-api="https://YOUR-PLATFORM.vercel.app/api/leads"
+data-leads-api="/api/leads"
 ```
 
-Users can run **`lead tu@email.com`** or **`lead`** + follow-up in chat (see `agente.js`).
+Users can run **`lead tu@email.com`** or **`lead`** + follow-up in chat (see `public/agente/agente.js`).
