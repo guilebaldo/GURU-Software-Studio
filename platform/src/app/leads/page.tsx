@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 
 type LeadRow = {
   id: string;
@@ -17,20 +17,20 @@ type LeadRow = {
 
 const TOKEN_KEY = "guru-leads-read-token";
 
+function readStoredToken(): string {
+  if (typeof window === "undefined") return "";
+  try {
+    return sessionStorage.getItem(TOKEN_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
 export default function LeadsPage() {
-  const [token, setToken] = useState("");
+  const [token, setToken] = useState(readStoredToken);
   const [leads, setLeads] = useState<LeadRow[]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    try {
-      const stored = sessionStorage.getItem(TOKEN_KEY);
-      if (stored) setToken(stored);
-    } catch {
-      /* ignore */
-    }
-  }, []);
 
   const load = useCallback(async () => {
     setLoading(true);
