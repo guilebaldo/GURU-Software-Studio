@@ -1075,20 +1075,45 @@ html[data-theme="dark"] .service-tags span {
   padding: 32px;
 }
 
-.project:nth-child(2) .project-media {
-  background:
-    linear-gradient(145deg, #0c1222 0%, #1a3a45 55%, #0d8f7b 140%);
-}
-
-.project:nth-child(3) .project-media {
-  background:
-    linear-gradient(145deg, #1a2e14 0%, #3d5a2a 50%, #8fbc4a 130%);
-}
-
 #cosmetortas .project-media {
   background:
     linear-gradient(180deg, rgba(8, 6, 4, 0.12) 0%, rgba(8, 6, 4, 0.62) 100%),
     url("/assets/portfolio-cosmetortas.jpg") center / cover no-repeat;
+}
+
+#barriando .project-media {
+  background:
+    linear-gradient(180deg, rgba(8, 14, 22, 0.2) 0%, rgba(8, 14, 22, 0.72) 100%),
+    linear-gradient(145deg, #0c1222 0%, #1a3a45 55%, #0d8f7b 140%);
+}
+
+#gastropass .project-media {
+  background:
+    linear-gradient(180deg, rgba(8, 6, 4, 0.15) 0%, rgba(8, 6, 4, 0.68) 100%),
+    url("/assets/portfolio-gastropass.jpg") center / cover no-repeat;
+}
+
+#xervicios .project-media {
+  background:
+    linear-gradient(180deg, rgba(12, 8, 18, 0.12) 0%, rgba(12, 8, 18, 0.65) 100%),
+    url("/assets/portfolio-xervicios.jpg") center / cover no-repeat;
+}
+
+#pixelapeso .project-media {
+  background:
+    linear-gradient(145deg, #12100a 0%, #2a2110 45%, #d4a017 140%);
+}
+
+#autopart .project-media {
+  background:
+    linear-gradient(180deg, rgba(10, 12, 18, 0.14) 0%, rgba(10, 12, 18, 0.66) 100%),
+    url("/assets/portfolio-autopart.jpg") center / cover no-repeat;
+}
+
+#soil-force .project-media {
+  background:
+    linear-gradient(180deg, rgba(12, 20, 10, 0.16) 0%, rgba(12, 20, 10, 0.7) 100%),
+    linear-gradient(145deg, #1a2e14 0%, #3d5a2a 50%, #8fbc4a 130%);
 }
 
 .project-media .label {
