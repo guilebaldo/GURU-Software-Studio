@@ -449,12 +449,12 @@
       };
     }
 
-    if (/portfolio|portafolio|trabajo|work|proyectos|projects|pixelapeso|barriando|soil|cosme/.test(q)) {
+    if (/portfolio|portafolio|trabajo|work|proyectos|projects|pixelapeso|pixel a peso|barriando|soil|cosme|gastropass|xervicios|autopart/.test(q)) {
       const path = lang === "es" ? "/es/portafolio/" : "/portafolio/";
       const blurb =
         lang === "es"
-          ? "Algunos proyectos: Pixelapeso, Barriando, Soil Force, Cosme Tortas — y software a la medida para operaciones."
-          : "Selected work: Pixelapeso, Barriando, Soil Force, Cosme Tortas — plus custom ops software.";
+          ? "Algunos proyectos: Cosme Tortas, Barriando, GastroPass.Digital, xervicios.com, Pixel a Peso, autopart.guru, Soil Force — y software a la medida para operaciones."
+          : "Selected work: Cosme Tortas, Barriando, GastroPass.Digital, xervicios.com, Pixel a Peso, autopart.guru, Soil Force — plus custom ops software.";
       return {
         text: blurb,
         actions: [{ label: lang === "es" ? "Ver portafolio" : "View portfolio", href: path }],
